@@ -1,0 +1,26 @@
+#sql-selection-help{
+  display:flex;align-items:center;position:fixed;z-index:37;max-width:calc(100% - 12px);
+  padding:3px;gap:1px;border:1px solid #d4def1;border-radius:7px;background:white;
+  box-shadow:0 3px 12px #19366c1a;color:var(--blue);user-select:none
+}
+#sql-selection-help>svg{margin:0 5px 0 7px;flex:none}
+#sql-selection-help button{
+  min-height:28px;padding:3px 9px;background:transparent;color:#374d70;border:0;border-radius:4px;
+  font:500 13px var(--sans);white-space:nowrap
+}
+#sql-selection-help button:is(:hover,:focus-visible){background:#edf3ff;color:var(--blue)}
+.md-body .reply-code{min-width:0;margin:9px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.reply-code-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 4px 1px 11px;
+  color:#546987;font:600 12px var(--sans);background:#f1f5fb;border-bottom:1px solid var(--line)
+}
+.reply-code-head span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.md-body .reply-code pre.md-code{
+  margin:0;background:#f9fbfe;color:var(--text);font:13px/1.65 var(--mono);
+  white-space:pre;overflow:auto;border-radius:0;padding:9px 11px;tab-size:4
+}
+.md-body .reply-code pre.md-code code{font:inherit;white-space:inherit}
+@media(pointer:coarse){
+  #sql-selection-help button{min-height:36px;padding-inline:11px}
+  .reply-code-head .mini{width:36px;height:36px}
+}

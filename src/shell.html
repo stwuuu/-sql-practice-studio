@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL 智练工坊 · 学习与实训</title>
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#285bf5">
+  <meta name="description" content="SQL 智练工坊，校园教务练习与本地 SQLite 实验台。">
+  <style>/*THEME*/</style>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</head>
+<body>
+  <!-- 轻量 SVG 图标集 -->
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/><path d="M9 17.5h6"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  </svg>
+
+  <!-- 通过时的轻粒子画布 -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- 左侧清爽导航栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <svg><use href="#i-db"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">SQL 智练工坊</div>
+          <div class="brand-sub">智能 SQL 练习与能力提升平台</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="主导航">
+        <button class="nav-btn active" data-view="dashboard" type="button">
+          <svg><use href="#i-home"/></svg>
+          <span>练习大厅</span>
+          <span class="nav-pill" id="nav-progress-pill">0/8</span>
+        </button>
+        <button class="nav-btn" data-view="workbench" type="button">
+          <svg><use href="#i-code"/></svg>
+          <span>SQL 做题区</span>
+          <span class="nav-dot" id="nav-current-dot" hidden></span>
+        </button>
+        <button class="nav-btn" data-view="lab" type="button">
+          <svg><use href="#i-db"/></svg>
+          <span>SQL 实验台</span>
+          <span class="nav-pill subtle" id="nav-lab-pill">0 表</span>
+        </button>
+        <button class="nav-btn" data-view="assistant" type="button">
+          <svg><use href="#i-bot"/></svg>
+          <span>AI 助教</span>
+          <span class="nav-tag" id="nav-ai-tag">离线</span>
+        </button>
+        <button class="nav-btn" data-view="report" type="button">
+          <svg><use href="#i-report"/></svg>
+          <span>成长与报告</span>
+          <span class="nav-pill subtle" id="nav-mistake-pill">0</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb" id="topbar-title">练习大厅</div>
+          <span class="topbar-chip" id="topbar-sub">基于 school 教务库 · 16 道核心实训题</span>
+        </div>
+        <div class="topbar-right">
+          <div class="level-menu-wrap" id="level-menu-wrap">
+            <button class="level-chip interactive" id="topbar-level-chip" type="button" aria-expanded="false" aria-controls="level-popover" title="点击查看段位进度与升级所需经验">
+              <span class="lv-badge" id="topbar-lv">Lv.1</span>
+              <span class="lv-title" id="topbar-lv-title">查询萌新</span>
+              <span class="lv-xp" id="topbar-xp">0 XP</span>
+              <span class="lv-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="level-popover" id="level-popover" hidden role="dialog" aria-label="段位与经验进度">
+              <div class="lp-head">
+                <div>
+                  <div class="lp-cur-row">
+                    <span class="lv-badge" id="lp-cur-lv">Lv.1</span>
+                    <strong id="lp-cur-title">查询萌新</strong>
+                  </div>
+                  <small id="lp-next-tip">距下一段位还差 250 XP</small>
+                </div>
+                <div class="lp-xp-total" id="lp-cur-xp">0 XP</div>
+              </div>
+              <div class="lp-bar-block">
+                <div class="lp-bar-labels">
+                  <span id="lp-bar-left">当前段位进度</span>
+                  <strong id="lp-bar-pct">0%</strong>
+                </div>
+                <div class="lp-bar-track">
+                  <div class="lp-bar-fill" id="lp-bar-fill"></div>
+                </div>
+              </div>
+              <div class="lp-tiers-head">
+                <span>全部段位路线</span>
+                <small id="lp-overall-tip">共 5 个段位</small>
+              </div>
+              <div class="lp-tier-list" id="lp-tier-list"></div>
+            </div>
+          </div>
+          <div class="streak-chip" id="topbar-streak-chip" title="当前连续通关题数">
+            <span>🔥</span>
+            <strong id="topbar-streak">0</strong>
+            <small>连胜</small>
+          </div>
+          <button class="btn-outline" id="open-api-modal-top" type="button">
+            <span class="status-dot" id="api-status-dot"></span>
+            <span id="api-status-text">离线规则模式</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ==================== 视图 1：实训大厅 ==================== -->
+        <section id="view-dashboard" class="view active">
+          <div class="hero-banner">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">SQL 智练工坊 · 智能 SQL 能力提升平台</div>
+              <h1>SQL 智练工坊：实战刷题、智能排错、进阶提能</h1>
+              <p>内置真实校园教务数据库与自由 SQL 实验台，支持实时运行查询、智能定位错因、阶梯提示、错题本复盘与 AI 助教一对一辅导出题，帮你把每一条 SQL 写得更稳更透。</p>
+              <div class="hero-actions">
+                <button class="btn-primary" id="hero-start-btn" type="button">
+                  <svg><use href="#i-play"/></svg>
+                  <span>开始练习</span>
+                </button>
+                <button class="btn-secondary" id="hero-report-btn" type="button">
+                  <svg><use href="#i-report"/></svg>
+                  <span>查看成长与报告</span>
+                </button>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="schema-orbit" id="schema-orbit" role="group" aria-label="校园教务库 5 张表关系图">
+                <div class="orbit-ring r1" aria-hidden="true"></div>
+                <div class="orbit-ring r2" aria-hidden="true"></div>
+                <svg class="orbit-lines" viewBox="0 0 380 258" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.55" />
+                    </linearGradient>
+                  </defs>
+                  <path class="orbit-link link-1" data-node="student" d="M 88 54 Q 145 78 190 118" />
+                  <path class="orbit-link link-2" data-node="score" d="M 292 54 Q 235 78 190 118" />
+                  <path class="orbit-link link-3" data-node="course" d="M 76 154 Q 134 142 190 118" />
+                  <path class="orbit-link link-4" data-node="teacher" d="M 304 154 Q 246 142 190 118" />
+                  <path class="orbit-link link-5" data-node="teaching" d="M 190 218 Q 190 172 190 118" />
+                  <circle class="orbit-pulse p1" r="2.8" cx="88" cy="54" />
+                  <circle class="orbit-pulse p2" r="2.8" cx="292" cy="54" />
+                  <circle class="orbit-pulse p3" r="2.8" cx="76" cy="154" />
+                  <circle class="orbit-pulse p4" r="2.8" cx="304" cy="154" />
+                  <circle class="orbit-pulse p5" r="2.8" cx="190" cy="218" />
+                </svg>
+                <button class="schema-node n1" data-table="student" type="button">
+                  <span class="node-head"><strong>student</strong><em class="node-tag">PK stu_id</em></span>
+                  <span>10 行 · 含空年龄</span>
+                </button>
+                <button class="schema-node n2" data-table="score" type="button">
+                  <span class="node-head"><strong>score</strong><em class="node-tag teal">FK 成绩</em></span>
+                  <span>13 行 · 选课成绩</span>
+                </button>
+                <button class="schema-node n3" data-table="course" type="button">
+                  <span class="node-head"><strong>course</strong><em class="node-tag">PK cs_id</em></span>
+                  <span>9 行 · 课程目录</span>
+                </button>
+                <button class="schema-node n4" data-table="teacher" type="button">
+                  <span class="node-head"><strong>teacher</strong><em class="node-tag">PK tea_id</em></span>
+                  <span>5 行 · 教师名录</span>
+                </button>
+                <button class="schema-node n5" data-table="teaching" type="button">
+                  <span class="node-head"><strong>teaching</strong><em class="node-tag teal">授课关系</em></span>
+                  <span>6 行 · 授课安排</span>
+                </button>
+                <button class="orbit-center" id="orbit-center-btn" type="button" title="点击感受校园库核心脉冲">
+                  <span class="center-shine" aria-hidden="true"></span>
+                  <span class="center-name">school</span>
+                  <small id="orbit-center-sub">5 张教务表</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-label">已通关题数</div>
+              <div class="kpi-value"><span id="kpi-passed">0</span><small id="kpi-total-ex">/ 16 题</small></div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" id="kpi-progress-bar"></div></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">当前段位与经验</div>
+              <div class="kpi-value small-val primary-val" id="kpi-level-text">Lv.1 查询萌新</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill xp-fill" id="kpi-xp-bar"></div></div>
+              <div class="kpi-hint" id="kpi-xp-hint">0 XP · 距下一级还差 250 XP</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">成就徽章解锁</div>
+              <div class="kpi-value"><span id="kpi-badges">0</span><small id="kpi-total-badges">/ 14 枚</small></div>
+              <div class="kpi-hint" id="kpi-streak-hint">当前连胜 0 题 · 无提示通关有额外 XP</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">AI 助教状态</div>
+              <div class="kpi-value small-val" id="kpi-ai-state">离线待接入</div>
+              <div class="kpi-hint">已预留追问 / 出题 / 批改入口</div>
+            </article>
+          </div>
+
+          <section class="achievement-strip card">
+            <div class="achievement-strip-head">
+              <div>
+                <strong>荣誉成就墙</strong>
+                <span>一发入魂、无提示独立通关或攻克难点即可解锁专属徽章</span>
+              </div>
+              <span class="muted-tag" id="ach-count-tag">已解锁 0 / 14</span>
+            </div>
+            <div class="achievement-grid" id="achievement-grid"></div>
+          </section>
+
+          <div class="section-head">
+            <div>
+              <h2>校园教务实训闯关</h2>
+              <p>6 大阶段循序渐进：4 题「纠错入门」→ 7 题「补全进阶」→ 5 题「自主编写」，覆盖子查询与窗口函数。</p>
+            </div>
+            <div class="filter-pills" id="stage-filters">
+              <button class="filter-pill active" data-stage="all" type="button">全部 16 题</button>
+              <button class="filter-pill" data-stage="入门筛选" type="button">入门筛选</button>
+              <button class="filter-pill" data-stage="去重与空值" type="button">去重与空值</button>
+              <button class="filter-pill" data-stage="多表连接" type="button">多表连接</button>
+              <button class="filter-pill" data-stage="分组聚合" type="button">分组聚合</button>
+              <button class="filter-pill" data-stage="子查询与CTE" type="button">子查询与CTE</button>
+              <button class="filter-pill" data-stage="窗口与综合" type="button">窗口与综合</button>
+              <button class="filter-pill" data-stage="custom" type="button">自建题库 (0)</button>
+              <button class="filter-pill" data-stage="mistakes" type="button">错题本 (0)</button>
+              <button id="clear-custom-bank" type="button" hidden></button>
+            </div>
+          </div>
+
+          <div class="exercise-grid" id="exercise-grid"></div>
+        </section>
+
+        <!-- ==================== 视图 2：SQL 验收工作台 ==================== -->
+        <section id="view-workbench" class="view">
+          <!-- 4 步动态引导条 -->
+          <div class="stepper" id="workbench-stepper">
+            <div class="step-item active" data-step="1">
+              <span class="step-num">1</span>
+              <div><strong>看题与表数据</strong><small>确认字段名与边界值</small></div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="2">
+              <span class="step-num">2</span>
+              <div><strong>运行 SQL</strong><small>真实执行并生成结果</small></div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="3">
+              <span class="step-num">3</span>
+              <div><strong>看差异与错因</strong><small>定位漏行/多行/报错</small></div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="4">
+              <span class="step-num">4</span>
+              <div><strong>修改复测通过</strong><small>写入验收记录</small></div>
+            </div>
+          </div>
+
+          <div class="workbench-layout">
+            <!-- 左栏：题目 + 交互式教务表 -->
+            <div class="wb-left">
+              <section class="card task-card">
+                <div class="task-card-top">
+                  <div class="q-tabs">
+                    <button id="q-count" type="button" aria-haspopup="dialog" title="查看全部题目"></button>
+                    <span id="q-topic"></span>
+                    <span id="q-level"></span>
+                    <button class="mini" id="wb-toggle-mistake-btn" type="button"></button>
+                  </div>
+                </div>
+                <h2 id="wb-title"></h2>
+                <p class="task-req" id="wb-requirement"></p>
+                <div id="q-foot"><div id="q-tables"></div><button class="plain" id="q-full" aria-haspopup="dialog">完整题目</button></div>
+              </section>
+
+              <section class="card schema-card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg><use href="#i-table"/></svg>
+                    <span>教务表数据</span>
+                    <span class="muted-tag" id="wb-table-count">0 行</span>
+                  </div>
+                  <div class="table-tabs" id="wb-table-tabs"></div>
+                </div>
+                <div class="table-desc-bar" id="wb-table-desc"></div>
+                <div class="column-chips-wrap">
+                  <span class="chips-label">点字段快速插入：</span>
+                  <div class="column-chips" id="wb-column-chips"></div>
+                </div>
+                <div class="table-scroll" id="wb-fixture-table"></div>
+                <details class="er-details">
+                  <summary>查看教务表关联关系（ER 提示）</summary>
+                  <div class="er-list" id="wb-er-list"></div>
+                </details>
+              </section>
+              <section class="card practice-hints" aria-labelledby="hint-title">
+                <div class="hint-heading">
+                  <h3 id="hint-title">解题提示</h3>
+                  <span id="hint-progress"></span>
+                  <button class="plain" id="wb-ask-ai-btn" type="button">带本题问 AI</button>
+                  <button class="mini" id="collapse-hints" type="button" title="收起提示" aria-label="收起提示" hidden></button>
+                </div>
+                <div id="hint-start">
+                  <span id="hint-note"></span>
+                  <button class="plain" id="wb-help-btn" type="button" aria-controls="hint-content">查看提示</button>
+                </div>
+                <div id="hint-content" hidden>
+                  <ol class="hint-list" id="wb-hint-list" aria-live="polite"></ol>
+                  <div class="hint-steps">
+                    <button class="plain" id="wb-next-hint-btn" type="button"></button>
+                    <button class="plain" id="wb-show-solution-btn" type="button" hidden>查看参考答案</button>
+                  </div>
+                  <div id="wb-answer-revealed" hidden>
+                    <pre class="solution-pre" id="wb-answer-code" tabindex="0"></pre>
+                    <div class="hint-steps">
+                      <button class="btn-xs" id="wb-copy-answer-btn" type="button">复制 SQL</button>
+                      <button class="btn-xs" id="wb-apply-answer-btn" type="button">填入编辑器</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div id="wb-width" class="wb-divider" role="separator" tabindex="0" aria-orientation="vertical"
+              aria-label="调整左右分栏宽度" title="左右拖动调整宽度，双击复位"></div>
+            <!-- 右栏：SQL 编辑器 + 结果对照与诊断 -->
+            <div class="wb-right">
+              <section class="card editor-card" id="wb-editor">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg><use href="#i-code"/></svg>
+                    <span>SQL 编辑器</span>
+                    <span class="muted-tag">SQLite · Ctrl+Enter 运行</span>
+                  </div>
+                  <div class="editor-tools">
+                    <button class="btn-xs" id="wb-reset-btn" type="button" title="恢复本题初始代码">
+                      <svg><use href="#i-reset"/></svg>恢复初始
+                    </button>
+                    <button class="btn-xs" id="wb-clear-btn" type="button">清空重敲</button>
+                    <button class="btn-primary btn-run" id="wb-run-btn" type="button">
+                      <svg><use href="#i-play"/></svg>
+                      <span id="wb-run-label">运行 SQL</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="snippet-bar" id="wb-snippets">
+                  <button type="button" data-snippet="SELECT ">SELECT</button>
+                  <button type="button" data-snippet="DISTINCT ">DISTINCT</button>
+                  <button type="button" data-snippet="WHERE ">WHERE</button>
+                  <button type="button" data-snippet="IS NULL">IS NULL</button>
+                  <button type="button" data-snippet="LEFT JOIN ">LEFT JOIN</button>
+                  <button type="button" data-snippet="GROUP BY ">GROUP BY</button>
+                  <button type="button" data-snippet="HAVING ">HAVING</button>
+                  <button type="button" data-snippet="ORDER BY ">ORDER BY</button>
+                </div>
+
+                <div class="code-box">
+                  <pre class="line-nums" id="wb-line-nums" aria-hidden="true">1</pre>
+                  <textarea id="wb-sql" spellcheck="false" autocomplete="off" autocapitalize="off"
+                    aria-label="练习 SQL 编辑器" aria-autocomplete="list" aria-controls="wb-completions" aria-haspopup="listbox"
+                    placeholder="在这里编写你的 SELECT 查询..."></textarea>
+                  <div class="scan-bar" id="wb-scan-bar"></div>
+                </div>
+              </section>
+
+              <div id="wb-height" class="wb-divider" role="separator" tabindex="0" aria-orientation="horizontal"
+                aria-label="调整 SQL 编辑器高度" aria-controls="wb-editor" title="上下拖动调整高度，双击复位"></div>
+              <section class="card result-card">
+                <div class="result-top">
+                  <div class="result-tabs" role="tablist">
+                    <button class="res-tab active" data-tab="compare" type="button">结果对照</button>
+                    <button class="res-tab" data-tab="diagnose" type="button">错因排查 <span class="tab-badge" id="diag-badge" hidden>1</span></button>
+                    <button class="res-tab" data-tab="history" type="button">复测记录 <span class="tab-badge neutral" id="hist-badge">0</span></button>
+                  </div>
+                  <div class="status-pill waiting" id="wb-status-pill">等待运行</div>
+                </div>
+
+                <div class="feedback-banner" id="wb-feedback-wrap">
+                  <span id="wb-feedback">点击右上角「运行 SQL」查看当前 SQL 的真实执行结果与差异高亮。</span>
+                  <div class="feedback-actions">
+                    <button class="btn-xs" id="wb-jump-diag-btn" type="button" hidden>查看错因排查</button>
+                    <button class="btn-primary btn-xs-primary" id="wb-next-ex-btn" type="button" hidden>
+                      <span>下一题</span>
+                      <svg><use href="#i-arrow"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tab 1: 结果对照 -->
+                <div class="res-pane active" id="pane-compare">
+                  <div class="compare-legend">
+                    <span><i class="legend-dot diff"></i>琥珀色：数值差异或漏查行</span>
+                    <span><i class="legend-dot extra"></i>珊瑚红：多余行</span>
+                    <span>悬停高亮单元格可看预期与实际对比</span>
+                  </div>
+                  <div class="compare-grid">
+                    <div class="compare-col">
+                      <div class="compare-head">
+                        <strong>预期结果</strong>
+                        <span class="muted-tag" id="wb-exp-count">0 行</span>
+                      </div>
+                      <div class="table-scroll compact" id="wb-expected-table"></div>
+                    </div>
+                    <div class="compare-col">
+                      <div class="compare-head">
+                        <strong>实际结果</strong>
+                        <span class="muted-tag" id="wb-act-count">未运行</span>
+                      </div>
+                      <div class="table-scroll compact" id="wb-actual-table">
+                        <div class="empty-box">运行 SQL 后，这里会逐行展示实际查询结果并高亮差异单元格。</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 2: 错因排查 -->
+                <div class="res-pane" id="pane-diagnose">
+                  <div id="wb-diag-list" class="diag-list">
+                    <div class="empty-box">运行一次 SQL 后，离线规则引擎会在这里列出差异原因与排查方向。</div>
+                  </div>
+                  <details class="raw-error-box" id="wb-raw-error" hidden>
+                    <summary>查看 SQLite 原始报错</summary>
+                    <pre id="wb-raw-error-text"></pre>
+                  </details>
+                </div>
+
+                <!-- Tab 3: 复测历史 -->
+                <div class="res-pane" id="pane-history">
+                  <div id="wb-history-list" class="history-list">
+                    <div class="empty-box">当前题目还没有运行记录。</div>
+                  </div>
+                </div>
+
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 视图 3：AI 助教（已预留 API 接入位） ==================== -->
+        <!-- ==================== 视图 2.5：SQL 自由实验台 ==================== -->
+        <section id="view-lab" class="view">
+          <div class="lab-toolbar card">
+            <div class="lab-toolbar-left">
+              <label class="btn-primary btn-file" title="支持一次选择多个 .sql 脚本（自动兼容 MySQL/Navicat 导出与 UTF-8/GBK 编码）或 .db 数据库文件">
+                <svg><use href="#i-download"/></svg>
+                <span>导入 .sql / .db（可多选）</span>
+                <input id="lab-file-input" type="file" accept=".sql,.txt,.db,.sqlite,.sqlite3" multiple hidden>
+              </label>
+              <button class="btn-secondary" id="lab-load-school-btn" type="button">载入内置教务 5 张表</button>
+              <button class="btn-outline" id="lab-new-table-btn" type="button">+ 快速建表向导</button>
+              <button class="btn-outline lab-ai-link-btn" id="lab-ask-ai-btn" type="button" title="展开 AI 助教">
+                <svg><use href="#i-spark"/></svg>
+                <span>带表结构问 AI</span>
+              </button>
+              <button class="btn-outline" id="lab-gen-ex-btn" type="button" title="基于当前实验台表结构让 AI 生成练习题，一键存入自建题库">按当前库出题</button>
+            </div>
+            <div class="lab-toolbar-right">
+              <span class="lab-persist-badge" id="lab-persist-badge" title="数据库会自动保存到浏览器本地 IndexedDB，刷新页面不会丢失">本地自动保存</span>
+              <button class="btn-outline" id="lab-export-sql-btn" type="button">导出 .sql</button>
+              <button class="btn-outline" id="lab-export-db-btn" type="button">导出 .db</button>
+              <button class="btn-xs subtle" id="lab-reset-btn" type="button">清空重建空库</button>
+            </div>
+          </div>
+          <div id="lab-drop-overlay" class="lab-drop-overlay" hidden>
+            <div class="lab-drop-box">
+              <svg><use href="#i-download"/></svg>
+              <strong>松开鼠标，立即导入 SQL / 数据库文件</strong>
+              <p>支持批量拖入多个 .sql 脚本（自动兼容 Navicat / MySQL 语法与 GBK 编码）或 .db 文件</p>
+            </div>
+          </div>
+
+          <div class="lab-layout">
+            <aside class="card lab-schema-card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg><use href="#i-table"/></svg>
+                  <span>当前数据库对象</span>
+                </div>
+                <span class="muted-tag" id="lab-table-count-tag">0 张表</span>
+              </div>
+              <div class="lab-schema-tip">点击表名浏览数据 · 点字段名直接插入光标处 · 支持直接拖拽 .sql / .db 文件导入</div>
+              <div class="lab-table-list" id="lab-table-list">
+                <div class="empty-box">当前为空库。你可以导入 .sql/.db 文件，载入教务 5 张表，或直接用 CREATE TABLE 建表。</div>
+              </div>
+            </aside>
+
+            <div class="lab-main">
+              <section class="card editor-card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <svg><use href="#i-code"/></svg>
+                    <span>自由 SQL 命令行（支持建表与增删改查）</span>
+                    <span class="muted-tag">Ctrl+Enter 执行（有选中则仅运行选中片段）</span>
+                  </div>
+                  <div class="editor-tools">
+                    <button class="btn-xs" id="lab-format-btn" type="button" title="整理 SQL 关键字大小写与换行缩进">格式化</button>
+                    <button class="btn-xs" id="lab-clear-btn" type="button">清空</button>
+                    <button class="btn-primary btn-run" id="lab-run-btn" type="button">
+                      <svg><use href="#i-play"/></svg>
+                      <span id="lab-run-label">执行 SQL</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="snippet-bar" id="lab-snippets">
+                  <button type="button">CREATE TABLE</button>
+                  <button type="button">INSERT</button>
+                  <button type="button">SELECT</button>
+                  <button type="button">UPDATE</button>
+                  <button type="button">DELETE</button>
+                  <button type="button">ALTER TABLE</button>
+                  <button type="button">LEFT JOIN</button>
+                  <button type="button">GROUP BY</button>
+                  <button type="button">CREATE VIEW</button>
+                  <button type="button">DROP TABLE</button>
+                </div>
+                <div class="code-box">
+                  <pre class="line-nums" id="lab-line-nums" aria-hidden="true">1</pre>
+                  <textarea id="lab-sql" spellcheck="false" autocomplete="off" autocapitalize="off"
+                    aria-label="SQL 实验台编辑器" aria-autocomplete="list" aria-controls="lab-completions" aria-haspopup="listbox"
+                    placeholder="支持运行 CREATE TABLE / INSERT / UPDATE / DELETE / SELECT / ALTER / DROP...&#10;选中某段 SQL 后按 Ctrl+Enter 即可只执行选中部分，不选则执行全部"></textarea>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="result-top">
+                  <div class="result-tabs">
+                    <button class="lab-tab active" data-tab="output" type="button">执行结果输出</button>
+                    <button class="lab-tab" data-tab="browse" type="button">表数据浏览 <span class="tab-badge neutral" id="lab-browse-name">未选表</span></button>
+                    <button class="lab-tab" data-tab="structure" type="button">表结构 / DDL</button>
+                    <button class="lab-tab" data-tab="history" type="button">执行历史 <span class="tab-badge neutral" id="lab-history-count">0</span></button>
+                  </div>
+                  <div class="status-pill waiting" id="lab-status-pill">空库待操作</div>
+                </div>
+                <div class="lab-pane active" id="lab-pane-output">
+                  <div id="lab-output-box" class="lab-output-box">
+                    <div class="empty-box">执行 SQL 后，这里会按顺序展示每条语句的查询表格或受影响行数。</div>
+                  </div>
+                </div>
+                <div class="lab-pane" id="lab-pane-browse">
+                  <div class="lab-browse-bar" id="lab-browse-bar" hidden>
+                    <div class="lab-browse-search">
+                      <input id="lab-browse-search" type="search" placeholder="在当前表中按关键字筛选任意列...">
+                      <button class="btn-xs" id="lab-browse-search-clear" type="button" hidden>清除</button>
+                    </div>
+                    <div class="lab-browse-pager">
+                      <span class="muted-tag" id="lab-browse-range">0 / 0 行</span>
+                      <button class="btn-xs" id="lab-browse-prev" type="button">上一页</button>
+                      <button class="btn-xs" id="lab-browse-next" type="button">下一页</button>
+                      <button class="btn-xs" id="lab-browse-csv" type="button">导出 CSV</button>
+                    </div>
+                  </div>
+                  <div id="lab-browse-box" class="table-scroll">
+                    <div class="empty-box">在左侧点击任意一张表名，即可实时查看它的最新数据行。</div>
+                  </div>
+                </div>
+                <div class="lab-pane" id="lab-pane-structure">
+                  <div id="lab-structure-box" class="lab-structure-box">
+                    <div class="empty-box">点击左侧任意一张表名后，这里会展示字段类型、主键/非空约束与原始建表 DDL。</div>
+                  </div>
+                </div>
+                <div class="lab-pane" id="lab-pane-history">
+                  <div id="lab-history-box" class="lab-history-box">
+                    <div class="empty-box">还没有执行记录。运行任意 SQL 后，这里会记录最近 30 条语句，方便一键回填或重跑。</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-assistant" class="view">
+          <div class="ai-layout">
+            <aside class="ai-side card">
+              <section class="ai-modes">
+                <h3>辅导模式</h3>
+                <div class="ai-mode-list" id="ai-mode-list">
+                  <button class="ai-mode-card active" data-mode="chat" data-glyph="MessagesSquare" type="button">自由对话</button>
+                  <button class="ai-mode-card" data-mode="tutor" data-glyph="Lightbulb" type="button">追问辅导</button>
+                  <button class="ai-mode-card" data-mode="generate" data-glyph="FileText" type="button">智能出题</button>
+                  <button class="ai-mode-card" data-mode="grade" data-glyph="ClipboardCheck" type="button">批改 SQL</button>
+                </div>
+              </section>
+              <section class="ai-topic">
+                <h3><label for="ai-exercise-select">关联题目</label></h3>
+                <select id="ai-exercise-select" aria-label="关联题目"></select>
+                <div id="ai-context-preview"></div>
+                <div class="ai-topic-actions">
+                  <button class="plain" id="ai-copy-ctx-btn" data-glyph="Copy" type="button" title="复制题目、SQL 和运行状态">复制题目与 SQL</button>
+                  <button class="plain" id="ai-back-wb-btn" data-glyph="ArrowUpRight" type="button">回练习区</button>
+                </div>
+              </section>
+              <section class="ai-recent">
+                <h3>最近对话</h3>
+                <div id="ai-recent-list"></div>
+              </section>
+            </aside>
+
+            <!-- 右栏：对话区 -->
+            <section class="card ai-chat-card">
+              <div class="ai-chat-head" id="ai-thread-bar">
+                <div class="ai-active-thread-info">
+                  <div class="ai-head-badge" id="ai-head-badge" role="img" data-glyph="Bot" aria-label="AI 助教"></div>
+                  <h2 id="ai-active-thread-name">自由对话</h2>
+                  <button class="mini" id="ai-rename-active-btn" data-glyph="PencilLine" type="button" aria-label="重命名对话" title="重命名对话"></button>
+                  <span class="ai-conn-pill offline" id="ai-conn-pill">离线模式</span>
+                </div>
+                <div class="ai-chat-head-actions">
+                  <button class="plain" id="ai-open-history-btn" data-glyph="History" type="button" title="历史对话" aria-label="历史对话">
+                    <span>历史对话</span>
+                  </button>
+                  <button class="mini" id="open-api-modal-chat" data-glyph="Settings2" type="button" aria-label="模型设置" title="模型设置"></button>
+                  <button class="plain" id="ai-new-thread-btn" data-glyph="Plus" type="button" aria-label="新建对话" title="新建对话"><span>新建对话</span></button>
+                </div>
+              </div>
+
+              <div class="chat-messages" id="ai-messages" role="log" aria-label="对话内容"></div>
+
+              <div class="quick-prompts" id="ai-quick-prompts"></div>
+
+              <form class="chat-composer" id="ai-form">
+                <label id="ai-lab-context" hidden>
+                  <input type="checkbox" id="ai-include-lab" checked>
+                  <span>附带当前 SQL、<span id="ai-lab-source"></span>表结构及报错</span>
+                </label>
+                <label id="ai-exercise-context" hidden>
+                  <input type="checkbox" id="ai-include-exercise" checked>
+                  <span>附带题目、当前 SQL 和验收结果</span>
+                </label>
+                <div class="composer-top">
+                  <label class="model-switch-inline">
+                    <select id="ai-model-select" aria-label="切换聊天模型"></select>
+                  </label>
+                  <select id="ai-guidance" aria-label="辅导深度" title="辅导深度">
+                    <option value="">自由问答</option>
+                    <option value="hint">只给提示</option>
+                    <option value="step">一步步教</option>
+                    <option value="answer">答案解析</option>
+                  </select>
+                  <div class="composer-tools">
+                    <button class="plain" id="ai-preview-btn" data-glyph="ScanSearch" type="button" title="预览发送内容" aria-label="预览发送内容" aria-haspopup="dialog"></button>
+                    <button class="plain" id="ai-attach-btn" data-glyph="Paperclip" type="button" title="上传作业文件" aria-label="上传作业文件"><span>上传作业</span></button>
+                    <input id="ai-file-input" type="file" multiple accept=".sql,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp" hidden>
+                  </div>
+                </div>
+                <div class="ai-attachment-bar" id="ai-attachment-bar" hidden>
+                  <div class="ai-attachment-list" id="ai-attachment-list"></div>
+                  <div class="ai-attachment-actions">
+                    <button class="btn-xs" id="ai-gen-from-file-btn" type="button">按此作业生成类似题</button>
+                    <button class="btn-xs subtle" id="ai-clear-file-btn" type="button">全部移除</button>
+                  </div>
+                </div>
+                <div class="composer-row">
+                  <textarea id="ai-input" rows="2" aria-label="向助教提问" placeholder="输入问题或粘贴 SQL"></textarea>
+                  <button class="btn-stop" id="ai-stop-btn" type="button" hidden title="暂停当前 AI 输出（Esc 也可中断）">
+                    <span class="stop-square" aria-hidden="true"></span>
+                    <span>暂停输出</span>
+                  </button>
+                  <button class="btn-primary" id="ai-send-btn" data-glyph="ArrowUp" type="submit" title="发送" aria-label="发送"></button>
+                </div>
+              </form>
+              <div id="ai-offline-notice">
+                <span>离线时仅整理问题，不会生成 AI 回复。</span>
+                <button class="plain" id="ai-quick-cfg-btn" type="button">配置模型</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ==================== 视图 4：错题复盘与验收报告 ==================== -->
+        <section id="view-report" class="view">
+          <div class="report-head-card card">
+            <div>
+              <h2>学习中心</h2>
+              <p>练习进度与错题记录保存在当前浏览器。</p>
+            </div>
+            <div class="report-actions" hidden>
+              <button class="btn-secondary" id="copy-md-report-btn" type="button">复制 Markdown 总结</button>
+              <button class="btn-primary" id="export-html-report-btn" type="button">
+                <svg><use href="#i-download"/></svg>
+                <span>导出学习报告 HTML</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="report-grid">
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title"><span>知识点掌握进度</span></div>
+              </div>
+              <div class="mastery-list" id="report-mastery-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title"><span>高频错因统计</span></div>
+              </div>
+              <div class="pitfall-cloud" id="report-pitfall-list"></div>
+              <button id="ai-weakness" type="button" class="plain" data-glyph="Sparkles" hidden>针对高频错因出题</button>
+            </section>
+          </div>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title"><span>我的错题本（可随时跳转重练或移出）</span></div>
+            </div>
+            <div class="notebook-list" id="report-notebook-list"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title"><span>逐题验收明细</span></div>
+              <button class="btn-xs subtle" id="clear-progress-btn" type="button">清空本地进度</button>
+            </div>
+            <div class="table-scroll" id="report-detail-table"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- API 配置弹窗（预留） -->
+  <div class="modal-backdrop" id="api-modal" hidden>
+    <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
+      <div class="modal-head">
+        <h3 id="api-modal-title">AI 接口与模型配置</h3>
+        <button class="icon-close" id="close-api-modal" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-tip">仅连接你信任的 OpenAI 兼容接口。提问和勾选的上下文将发送至该服务商。公共电脑请勿记住密钥。</p>
+      <form id="api-config-form" class="modal-form">
+        <label>
+          <span>运行模式</span>
+          <select id="cfg-mode">
+            <option value="offline">离线模式（仅本地 SQL 验收与规则排查）</option>
+            <option value="api">在线 API 模式（OpenAI 兼容接口）</option>
+          </select>
+        </label>
+        <div class="modal-two-col">
+          <label>
+            <span>接口地址（支持根地址或 /v1/chat/completions）</span>
+            <input id="cfg-endpoint" type="url" placeholder="例如：https://api.deepseek.com 或 https://api.openai.com/v1">
+          </label>
+          <label>
+            <span>API Key</span>
+            <input id="cfg-key" type="password" autocomplete="off" placeholder="默认仅当前标签页会话有效">
+          </label>
+        </div>
+        <label class="remember-key">
+          <input type="checkbox" id="cfg-remember">
+          <span>在此设备记住 API Key（浏览器明文存储）</span>
+        </label>
+        <div class="model-fetch-bar">
+          <button class="btn-secondary" id="cfg-fetch-models-btn" type="button">一键拉取上游模型</button>
+          <span class="muted-tag" id="cfg-fetch-status">尚未拉取</span>
+        </div>
+        <div class="model-picker-box" id="cfg-model-picker-box" hidden>
+          <div class="model-picker-head">
+            <input id="cfg-model-search" type="search" placeholder="输入关键词筛选模型，如 gpt / qwen / deepseek / claude...">
+            <div class="model-picker-actions">
+              <button class="btn-xs" id="cfg-select-filtered-btn" type="button">全选筛选结果</button>
+              <button class="btn-xs subtle" id="cfg-clear-models-btn" type="button">清空已选</button>
+            </div>
+          </div>
+          <div class="model-check-list" id="cfg-model-list"></div>
+        </div>
+        <label>
+          <span>默认使用模型（可从上方勾选后自动填入，也可手动输入）</span>
+          <input id="cfg-model" type="text" placeholder="例如：deepseek-chat / qwen-plus / gpt-4o-mini">
+        </label>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="cancel-api-modal" type="button">取消</button>
+          <button class="btn-primary" type="submit">保存配置</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 实验台快速建表向导弹窗 -->
+  <div class="modal-backdrop" id="create-table-modal" hidden>
+    <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="ct-modal-title">
+      <div class="modal-head">
+        <h3 id="ct-modal-title">快速建表向导</h3>
+        <button class="icon-close" id="close-ct-modal" type="button" aria-label="关闭">×</button>
+      </div>
+      <form id="create-table-form" class="modal-form">
+        <label>
+          <span>表名（英文小写或下划线）</span>
+          <input id="ct-table-name" type="text" required placeholder="例如：book_borrow">
+        </label>
+        <div class="ct-fields-head">
+          <span>字段定义</span>
+          <button class="btn-xs" id="ct-add-col-btn" type="button">+ 添加一列</button>
+        </div>
+        <div id="ct-columns-wrap" class="ct-columns-wrap"></div>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="cancel-ct-modal" type="button">取消</button>
+          <button class="btn-primary" type="submit">立即执行建表</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <dialog class="exercise-dialog" id="q-picker" aria-labelledby="q-picker-title">
+    <div class="modal-head"><h3 id="q-picker-title">全部题目</h3><button class="mini" data-dismiss aria-label="关闭"></button></div>
+    <div class="q-filters">
+      <input id="q-search" type="search" placeholder="搜索题号、题目或知识点" aria-label="搜索题目" autofocus>
+      <select id="q-filter" aria-label="筛选题目">
+        <option value="all">全部题目</option><option value="star">我的收藏</option>
+        <option value="todo">待通过</option><option value="done">已通过</option>
+      </select>
+    </div>
+    <div id="q-list"></div>
+  </dialog>
+  <dialog class="exercise-dialog" id="q-spec" aria-labelledby="q-spec-title">
+    <div class="modal-head"><h3 id="q-spec-title"></h3><button class="mini" data-dismiss aria-label="关闭"></button></div>
+    <div class="task-switcher">
+      <span class="badge-blue" id="wb-category"></span>
+      <span id="wb-write-mode"></span>
+      <span class="xp-badge" id="wb-xp-reward"></span>
+    </div>
+    <p id="q-requirement"></p>
+    <details id="q-original" hidden><summary>作业原文</summary><p id="q-original-text"></p></details>
+    <ul class="checkpoint-list" id="wb-checkpoints"></ul>
+  </dialog>
+
+  <dialog class="exercise-dialog" id="ai-preview" aria-labelledby="ai-preview-title">
+    <div class="modal-head"><h3 id="ai-preview-title">发送内容预览</h3><button class="mini" data-dismiss aria-label="关闭"></button></div>
+    <p id="ai-preview-model"></p>
+    <pre id="ai-preview-content"></pre>
+  </dialog>
+
+  <!-- AI 历史会话统一管理弹窗 -->
+  <div class="modal-backdrop" id="ai-history-modal" hidden>
+    <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="ai-history-modal-title">
+      <div class="modal-head">
+        <h3 id="ai-history-modal-title">历史对话 <span id="ai-history-count"></span></h3>
+        <button class="icon-close" id="close-ai-history-modal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="history-toolbar">
+        <input id="ai-history-search" type="search" placeholder="搜索会话名称或聊天关键词...">
+        <button class="btn-primary btn-xs-primary" id="ai-history-new-btn" type="button">+ 新建会话</button>
+      </div>
+      <div class="history-session-list" id="ai-history-list"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="ai-history-clear-all-btn" type="button">清空全部会话</button>
+        <button class="btn-primary" id="done-ai-history-modal" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用二次确认弹窗（用于删除会话等危险操作） -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal-box confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-msg">
+      <div class="modal-head">
+        <h3 id="confirm-modal-title">确认操作</h3>
+        <button class="icon-close" id="close-confirm-modal" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="confirm-modal-msg" id="confirm-modal-msg"></p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="confirm-modal-cancel" type="button">取消</button>
+        <button class="btn-danger" id="confirm-modal-ok" type="button">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中央 XP 结算动效层 -->
+  <div class="xp-celebration-layer" id="xp-celebration-layer" hidden aria-live="polite">
+    <div class="xp-celebration-card" id="xp-celebration-card">
+      <div class="xp-burst-particles" id="xp-burst-particles" aria-hidden="true"></div>
+      <div class="xp-ring-wrap">
+        <svg class="xp-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="xpRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="55%" stop-color="#0ea5e9" />
+              <stop offset="100%" stop-color="#0d9488" />
+            </linearGradient>
+          </defs>
+          <circle class="xp-ring-track" cx="60" cy="60" r="50" />
+          <circle class="xp-ring-progress" id="xp-ring-progress" cx="60" cy="60" r="50" />
+        </svg>
+        <div class="xp-ring-core">
+          <span class="xp-core-label">SQL 通关奖励</span>
+          <strong class="xp-core-val" id="xp-core-val">+0</strong>
+          <em class="xp-core-unit">XP</em>
+        </div>
+      </div>
+      <div class="xp-cel-title" id="xp-cel-title">挑战成功</div>
+      <div class="xp-cel-breakdown" id="xp-cel-breakdown"></div>
+      <div class="xp-cel-levelup" id="xp-cel-levelup" hidden></div>
+      <div class="xp-cel-actions">
+        <button class="btn-primary btn-xs-primary" id="xp-cel-next-btn" type="button" hidden>挑战下一题</button>
+        <span class="xp-cel-hint">点击任意处或按 Esc 收起</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div id="wb-completions" class="sql-completions" role="listbox" aria-label="练习 SQL 自动补全" hidden></div>
+  <div id="lab-completions" class="sql-completions" role="listbox" aria-label="实验台 SQL 自动补全" hidden></div>
+<!-- sqlite -->
+<!-- engine -->
+<!-- data -->
+<!-- diagnostics -->
+<!-- ai -->
+<!-- runmode -->
+<!-- mode -->
+<!-- caret -->
+<!-- completion -->
+<!-- app -->
+<!-- MIT license
+===========
+
+Copyright (c) 2017 sql.js authors (see AUTHORS)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+# Some portions of the Makefile taken from:
+Copyright 2017 Ryusei Yamaguchi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+MIT License
+
+Copyright (C) 2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+The MIT License (MIT)
+
+Copyright (c) 2015 Jonathan Ong me@jongleberry.com
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- --
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</body>
+</html>

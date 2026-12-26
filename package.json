@@ -1,0 +1,17 @@
+{
+  "name": "sql-practice-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SQL 智练工坊：浏览器里的 SQL 实验台、练习题库和 AI 助教",
+  "scripts": {
+    "build": "node src/build.cjs",
+    "icons": "node src/build.cjs --icons",
+    "pretest": "npm run build",
+    "test": "node src/verify.cjs && node src/verify-browse.cjs && node src/verify-tutor.cjs && node src/verify-dock-sessions.cjs && node src/verify-bank.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "lucide": "1.8.0",
+    "playwright": "1.62.1"
+  }
+}
